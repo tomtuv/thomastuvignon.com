@@ -6,7 +6,8 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig([
   js.configs.recommended,
-  ...tseslint.configs.recommended,
+  ...tseslint.configs.strict,
+  ...tseslint.configs.stylistic,
   ...eslintPluginAstro.configs.recommended,
   {
     plugins: {
@@ -14,22 +15,7 @@ export default defineConfig([
     },
     rules: {
       "@typescript-eslint/consistent-type-imports": "error",
-      "import-x/order": [
-        "error",
-        {
-          alphabetize: {
-            order: "asc",
-          },
-          pathGroups: [
-            {
-              pattern: "*.css",
-              patternOptions: { matchBase: true },
-              group: "unknown",
-              position: "after",
-            },
-          ],
-        },
-      ],
+      "import-x/order": ["error", { alphabetize: { order: "asc" } }],
       "no-useless-rename": "error",
       "object-shorthand": "error",
     },
