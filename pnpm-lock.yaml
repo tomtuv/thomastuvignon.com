@@ -203,9 +203,6 @@ importers:
       astro:
         specifier: ^7.5.1
         version: 7.5.1(@types/node@26.6.12)(@typescript-eslint/types@8.75.0)(jiti@2.7.0)(yaml@2.9.1)
-      cf:
-        specifier: ^1.1.0
-        version: 1.1.0(@types/node@26.6.12)
       gql.tada:
         specifier: ^1.11.6
         version: 1.11.6(graphql@17.1.0)(typescript@6.0.3)
@@ -222,6 +219,9 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      cf:
+        specifier: ^1.1.0
+        version: 1.1.0(@types/node@26.6.12)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
