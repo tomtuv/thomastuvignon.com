@@ -36,9 +36,7 @@ let html = text
             safeUri.startsWith("/") &&
             !protocolRelative &&
             !pathHasLocale(safeUri)
-              ? safeUri === "/"
-                ? getRelativeLocaleUrl(locale)
-                : getRelativeLocaleUrl(locale, safeUri.slice(1))
+              ? getRelativeLocaleUrl(locale, safeUri.slice(1))
               : safeUri;
           const placeholder = `<!--rich-text-link-${linkPlaceholders.length}-->`;
 

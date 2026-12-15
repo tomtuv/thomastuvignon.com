@@ -21,9 +21,7 @@ const locale = Astro.currentLocale ?? defaultLocale;
 const protocolRelative = href.startsWith("//");
 const localizedHref =
   href.startsWith("/") && !protocolRelative && !pathHasLocale(href)
-    ? href === "/"
-      ? getRelativeLocaleUrl(locale)
-      : getRelativeLocaleUrl(locale, href.slice(1))
+    ? getRelativeLocaleUrl(locale, href.slice(1))
     : href;
 const relationship = target === "_blank" ? (rel ?? "noopener noreferrer") : rel;
 ---

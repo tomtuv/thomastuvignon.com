@@ -4,16 +4,12 @@ import Link from "./Link.astro";
 import { defaultLocale, getLanguageLabel, locales } from "@/lib/i18n";
 
 const activeLocale = Astro.currentLocale ?? defaultLocale;
-const path = Astro.url.pathname
-  .replace(/^\/(fr|en)(?=\/|$)/, "")
-  .replace(/^\/+/, "");
+const path = Astro.url.pathname.replace(/^\/(fr|en)(?=\/|$)/, "");
 ---
 
 <ul class="languages" role="list">
   {locales.map((locale) => {
-    const href = path
-      ? getRelativeLocaleUrl(locale, path)
-      : getRelativeLocaleUrl(locale);
+    const href = getRelativeLocaleUrl(locale, path);
     return (
       <li>
         <Link

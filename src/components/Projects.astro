@@ -24,7 +24,7 @@ const translations = getTranslations(locale);
       project.thumbnail.width &&
       project.thumbnail.height ? (
         <li>
-          <a href={getRelativeLocaleUrl(locale, `projects/${project.slug}`)}>
+          <a href={getRelativeLocaleUrl(locale, `/projects/${project.slug}`)}>
             <Image
               src={project.thumbnail.url}
               alt={project.title ?? ""}
