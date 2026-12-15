@@ -10,8 +10,8 @@
     "astro": "astro",
     "check": "astro check",
     "lint": "eslint .; stylelint 'src/**/*.astro'",
-    "deploy": "cf deploy",
-    "cf-typegen": "cf workers types"
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
