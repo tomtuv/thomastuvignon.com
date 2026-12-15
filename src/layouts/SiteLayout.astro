@@ -18,13 +18,7 @@ const { pageTitle, description, socialImage, homePage } = Astro.props;
 const locale = Astro.currentLocale ?? defaultLocale;
 const currentPath = Astro.url.pathname;
 const title = pageTitle ? `${pageTitle} | ${SITE_NAME}` : SITE_NAME;
-const localizedSuffix = currentPath
-  .replace(/^\/(fr|en)(\/|$)/, "")
-  .replace(/^\/+/, "");
-const localizedUrl = (targetLocale: string) =>
-  localizedSuffix
-    ? getAbsoluteLocaleUrl(targetLocale, localizedSuffix)
-    : getAbsoluteLocaleUrl(targetLocale);
+const path = currentPath.replace(/^\/(fr|en)(?=\/|$)/, "");
 const socialImageUrl = socialImage
   ? new URL(socialImage, Astro.site).href
   : new URL("/apple-icon.png", Astro.site).href;
@@ -52,13 +46,13 @@ const twitterCard = socialImage ? "summary_large_image" : "summary";
       <link
         rel="alternate"
         hreflang={alternateLocale}
-        href={localizedUrl(alternateLocale)}
+        href={getAbsoluteLocaleUrl(alternateLocale, path)}
       />
     ))}
     <link
       rel="alternate"
       hreflang="x-default"
-      href={localizedUrl(defaultLocale)}
+      href={getAbsoluteLocaleUrl(defaultLocale, path)}
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle ?? SITE_NAME} />
