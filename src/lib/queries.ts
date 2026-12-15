@@ -1,4 +1,4 @@
-import { projectCardFragment, projectFragment } from "./fragments";
+import { homePageFragment, projectFragment } from "./fragments";
 import { graphql } from "./graphql";
 
 export const homePageQuery = graphql(
@@ -6,30 +6,12 @@ export const homePageQuery = graphql(
     query HomePage($locale: String!) {
       homePageCollection(locale: $locale, limit: 1) {
         items {
-          __typename
-          sys {
-            id
-          }
-          title
-          jobTitle
-          profilePicture {
-            url
-            width
-            height
-          }
-          intro {
-            json
-          }
-          projectsCollection {
-            items {
-              ...projectCardFields
-            }
-          }
+          ...homePageFields
         }
       }
     }
   `,
-  [projectCardFragment],
+  [homePageFragment],
 );
 
 export const projectQuery = graphql(

@@ -1,16 +1,12 @@
-import type { FragmentOf, ResultOf } from "gql.tada";
+import type { FragmentOf } from "gql.tada";
 import type {
+  homePageFragment,
   mediaFragment,
   projectCardFragment,
   textFragment,
 } from "./fragments";
-import type { homePageQuery } from "./queries";
 
-export type HomePage = NonNullable<
-  NonNullable<
-    ResultOf<typeof homePageQuery>["homePageCollection"]
-  >["items"][number]
->;
+export type HomePage = FragmentOf<typeof homePageFragment>;
 export type ProjectCard = FragmentOf<typeof projectCardFragment>;
 export type Media = FragmentOf<typeof mediaFragment>;
 export type Text = FragmentOf<typeof textFragment>;

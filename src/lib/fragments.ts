@@ -15,6 +15,33 @@ export const projectCardFragment = graphql(`
   }
 `);
 
+export const homePageFragment = graphql(
+  `
+    fragment homePageFields on HomePage {
+      __typename
+      sys {
+        id
+      }
+      title
+      jobTitle
+      profilePicture {
+        url
+        width
+        height
+      }
+      intro {
+        json
+      }
+      projectsCollection {
+        items {
+          ...projectCardFields
+        }
+      }
+    }
+  `,
+  [projectCardFragment],
+);
+
 export const mediaFragment = graphql(`
   fragment mediaFields on Media {
     sys {
