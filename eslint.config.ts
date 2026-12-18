@@ -23,8 +23,8 @@ export default defineConfig([
   globalIgnores([
     "dist/**",
     ".astro/**",
+    ".cloudflare/**",
     ".wrangler/**",
     "graphql-env.d.ts",
-    "worker-configuration.d.ts",
   ]),
 ]);
